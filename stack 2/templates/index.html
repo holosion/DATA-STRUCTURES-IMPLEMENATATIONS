@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stack App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Stack Visualizer</h1>
+
+    <form action="/push" method="POST">
+        <input type="text" name="value" placeholder="Enter value" required>
+        <button type="submit">Push</button>
+    </form>
+
+    <a href="/pop"><button>Pop</button></a>
+
+    <h2>Stack:</h2>
+    <ul>
+        {% for item in stack %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
